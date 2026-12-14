@@ -79,8 +79,7 @@ export function ContactForm() {
 				</p>
 				<h2 className="mt-3 text-2xl font-semibold">Message received.</h2>
 				<p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-					I&apos;ll get back to you within one business day. If it&apos;s
-					urgent, email me directly at{" "}
+					I&apos;ll reply by email. If it&apos;s urgent, email me directly at{" "}
 					<a
 						href={`mailto:${CONTACT_EMAIL}`}
 						className="text-foreground underline underline-offset-4"
@@ -184,7 +183,7 @@ export function ContactForm() {
 					autoComplete="off"
 					value={values.subject}
 					onChange={handleChange}
-					placeholder="iOS freelance — 3-month contract"
+					placeholder="Question about a project"
 					className={inputClass}
 					disabled={isSubmitting}
 				/>
@@ -207,7 +206,7 @@ export function ContactForm() {
 					rows={6}
 					value={values.message}
 					onChange={handleChange}
-					placeholder="What are you building? Timeline, stack, what you need from me."
+					placeholder="What would you like to talk about?"
 					className={`${inputClass} resize-y rounded-xl`}
 					disabled={isSubmitting}
 				/>

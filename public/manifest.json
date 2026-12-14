@@ -1,7 +1,7 @@
 {
 	"name": "Tarun Portfolio",
 	"short_name": "Tarun",
-	"description": "Personal portfolio showcasing iOS and Flutter work, experience, and projects.",
+	"description": "Personal portfolio showcasing mobile and full-stack work, experience, and projects.",
 	"start_url": "/",
 	"display": "standalone",
 	"background_color": "#14191f",

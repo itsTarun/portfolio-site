@@ -10,7 +10,7 @@ export interface ProjectConfig {
 	featured: boolean;
 	githubUrl: string | null;
 	imageUrl: string;
-	projectDuration?: string;
+
 	builtBy?: string;
 	description?: string;
 }
@@ -22,7 +22,7 @@ export const PROJECTS: Record<string, ProjectConfig> = {
 		slug: "chargespot",
 		url: "https://chargespot.app/",
 		appStoreUrl:
-			"https://apps.apple.com/app/chargespot-ev-trip-planner/id6477337215",
+			"https://apps.apple.com/in/app/chargespot-ev-trip-planner/id6477337215",
 		playStoreUrl:
 			"https://play.google.com/store/apps/details?id=com.charge23.chargespot",
 		tagline: "Your EV charging companion - Find, charge, track, repeat",
@@ -32,7 +32,7 @@ export const PROJECTS: Record<string, ProjectConfig> = {
 		imageUrl: "/images/projects/chargespot.webp",
 		builtBy: "CHARGE23 LABS PVT. LTD.",
 		description:
-			"EV Charging Platform featuring real-time station tracking, payment integration, and comprehensive charging analytics.",
+			"EV trip planner and charging app for India, with charging stops, station maps, navigation, and charging history.",
 	},
 	opentribe: {
 		id: "opentribe",
@@ -45,7 +45,7 @@ export const PROJECTS: Record<string, ProjectConfig> = {
 		featured: false,
 		githubUrl: null,
 		imageUrl: "/images/projects/opentribe.webp",
-		projectDuration: "1-2 years",
+
 		description:
 			"Polkadot Talent Marketplace connecting developers with opportunities in the Web3 ecosystem with decentralized identity.",
 	},
@@ -59,7 +59,7 @@ export const PROJECTS: Record<string, ProjectConfig> = {
 		featured: false,
 		githubUrl: null,
 		imageUrl: "/images/projects/domain-collective.webp",
-		projectDuration: "3-4 years",
+
 		description:
 			"Multi-Registrar Platform for seamless domain management across multiple registrars with advanced search and bulk operations.",
 	},
@@ -68,7 +68,7 @@ export const PROJECTS: Record<string, ProjectConfig> = {
 		name: "Repo Press",
 		slug: "repo-press",
 		url: "https://repo-press.vercel.app/",
-		tagline: "Git-native MDX editing — your content, your history, your rules",
+		tagline: "Git-native MDX editing: your content, your history, your rules",
 		category: "web",
 		featured: true,
 		githubUrl: "https://github.com/itsyogesh/repo-press",

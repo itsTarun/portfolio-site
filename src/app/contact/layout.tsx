@@ -3,11 +3,11 @@ import { SITE_NAME, SITE_URL, TWITTER_HANDLE } from "@/lib/site-config";
 
 const canonical = `${SITE_URL}/contact`;
 const description =
-	"Open to mobile and full-stack contract work, remote or hybrid within IST ±3h. Send a brief through the form, or email directly for a fast reply.";
-const socialTitle = "Contact Tarun - Mobile & Full-Stack Contract Work";
+	"Send Tarun a message about mobile apps, Flutter, iOS, or a project on this site. Use the form or email directly.";
+const socialTitle = "Contact Tarun - Mobile & Full-Stack Engineer";
 
 export const metadata: Metadata = {
-	title: "Contact - Open to Mobile & Full-Stack Contract Work",
+	title: "Contact - Send a Message",
 	description,
 	alternates: {
 		canonical,

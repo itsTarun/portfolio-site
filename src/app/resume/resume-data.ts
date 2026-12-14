@@ -1,166 +1,201 @@
 // One source for the résumé facts. /resume renders them as the crawlable HTML
-// artifact and /about renders the same arrays, so the two pages cannot drift.
-// AVAILABILITY lives here too because /about and /contact both state it.
+// artifact, /about renders the same arrays, the home timeline shows the newest
+// entries and llms.txt lists the skills, so none of them can drift.
 
 import { PROJECTS } from "@/config/projects";
 
-// Transcribed from public/resume.pdf so the HTML and the PDF say the same
-// thing. TODO(tarun): the PDF also carries your phone number. It is deliberately
-// NOT here — a number in crawlable HTML gets scraped in a way a PDF does not.
-// Say the word if you want it on the page.
+// Keep this in step with public/resume.pdf. TODO(tarun): the PDF also carries
+// your phone number. It is deliberately NOT here — a number in crawlable HTML
+// gets scraped in a way a PDF does not. Say the word if you want it on the page.
 
 export const RESUME_HEADLINE =
-	"Mobile & Full-Stack Engineer | Flutter, iOS & Web";
+	"Mobile & Full-Stack Engineer | Flutter, iOS, Next.js, Django";
 
 export const RESUME_SUMMARY =
-	"Mobile & Full-Stack Engineer with 8+ years shipping production mobile and web systems, including 3+ years in Flutter & Dart alongside modern TypeScript/React/Next.js stacks. Proven track record leading delivery end-to-end—from system architecture, REST/real-time APIs, and server-driven UI to CI/CD automation, App Store, Google Play, and cloud production releases. Combines deep native iOS expertise (Swift, UIKit, SwiftUI, WidgetKit) with scalable cross-platform and full-stack web development to build reliable, high-performance, 99%+ crash-free digital products.";
+	"Mobile-first engineer building production apps since 2018 in native iOS and Flutter, with full-stack work across web and backend. Now at DriveX Mobility. Before that, founding engineer at Charge23 Labs: owned the Chargespot EV trip planner app (live on the App Store and Google Play in India), built the chargespot.app website in Next.js and TypeScript, and shipped Django and PostgreSQL API work in 2026. Builds daily with Claude Code, and gates every change with tests and code review.";
 
 export const skills = [
 	{
-		category: "Mobile Engineering",
+		category: "Mobile",
 		items: [
 			"Flutter",
 			"Dart",
 			"Swift",
-			"Objective-C",
 			"SwiftUI",
 			"UIKit",
 			"WidgetKit",
 			"Live Activities",
 			"MethodChannel",
-			"CarPlay",
-			"Android Auto",
+			"Objective-C",
+			"Isar",
 		],
 	},
 	{
-		category: "Full-Stack & Web",
+		category: "Frontend & Web",
 		items: [
 			"TypeScript",
 			"JavaScript",
-			"Next.js",
 			"React",
-			"Node.js",
+			"Next.js",
+			"HTML",
+			"CSS",
 			"Tailwind CSS",
+			"SEO",
+			"Vercel",
+		],
+	},
+	{
+		category: "Backend & Data",
+		items: [
+			"Python",
+			"Django",
+			"Django REST Framework",
 			"PostgreSQL",
-			"Prisma",
+			"PostGIS",
+			"Node.js",
 			"Convex",
-		],
-	},
-	{
-		category: "Architecture & Patterns",
-		items: [
-			"Clean Architecture",
-			"MVVM",
-			"VIPER",
-			"Modular Design",
-			"Server-Driven UI (SDUI)",
-			"Provider",
-			"TanStack Query",
-		],
-	},
-	{
-		category: "Backend & Real-Time",
-		items: [
 			"REST APIs",
-			"Real-time Updates",
-			"WebSockets",
+			"OAuth",
 			"Push Notifications (OneSignal, FCM)",
-			"BullMQ / Redis",
-			"JSON Serialization",
 		],
 	},
 	{
-		category: "Libraries & SDKs",
+		category: "AI-Native Development",
 		items: [
-			"Provider",
-			"Dio",
-			"get_it",
-			"go_router",
-			"json_serializable",
-			"OneSignal",
-			"PostHog",
+			"Claude Code",
+			"Codex",
+			"MCP servers",
+			"Custom agent skills",
+			"Test-gated AI code review",
+		],
+	},
+	{
+		category: "Quality & Delivery",
+		items: [
+			"Unit, widget & integration testing",
+			"Vitest",
+			"Git",
+			"CI/CD (GitHub Actions, Codemagic)",
+			"Shorebird OTA updates",
 			"Sentry",
-			"Better Auth",
-		],
-	},
-	{
-		category: "Delivery & DevOps",
-		items: [
-			"CI/CD",
-			"Unit & Widget Testing",
+			"PostHog",
 			"App Store Connect",
 			"Google Play Console",
-			"Git / GitHub / GitLab",
-			"Linear",
-			"Postman",
+		],
+	},
+	{
+		category: "Architecture",
+		items: [
+			"MVVM",
+			"Clean Architecture",
+			"VIPER",
+			"Coordinator pattern",
+			"Server-driven UI",
+			"Monorepos",
 		],
 	},
 ];
 
-export const experience = [
+export interface Experience {
+	id: number;
+	title: string;
+	company: string;
+	companyUrl?: string;
+	location: string;
+	period: string;
+	/** One line for the home timeline, which shows the newest entries. */
+	summary?: string;
+	description: string[];
+	technologies: string[];
+}
+
+export const experience: Experience[] = [
 	{
 		id: 1,
-		title: "Mobile & Full-Stack Engineer",
-		company: "Chargespot",
-		location: "Delhi, India",
-		period: "July 2023 - Present",
+		title: "Deputy Manager, Platform Engineer",
+		company: "DriveX Mobility (Onro Rentals)",
+		companyUrl: "https://www.drivex.in/",
+		location: "Bangalore, India",
+		period: "December 2026 - Present",
+		summary:
+			"Technology team at Onro Rentals, a two-wheeler rental venture backed by TVS Motor.",
 		description: [
-			"Architecting and building the Chargespot EV charging platform in Flutter, shipping a unified, responsive codebase across iOS and Android.",
-			"Engineered native iOS Live Activities and interactive home-screen widgets with WidgetKit, bridged into Flutter over custom MethodChannel platform channels.",
-			"Developing Apple CarPlay and Android Auto integrations for in-car EV charger discovery, turn-by-turn navigation, and charging session control.",
-			"Connected REST APIs for real-time station availability, interactive maps, session telemetry, and automated payments, with server-driven UI (SDUI) for zero-release updates.",
-			"Instrumented production observability with OneSignal (push notifications), PostHog (product analytics), and Sentry (crash reporting and performance monitoring).",
-			"Handle the App Store and Play Store releases end-to-end, maintaining a 99%+ crash-free user session benchmark.",
+			"Joined the Technology team at Onro Rentals, a two-wheeler rental venture backed by TVS Motor.",
+		],
+		technologies: [],
+	},
+	{
+		id: 2,
+		title: "Founding Engineer",
+		company: "Charge23 Labs (Chargespot)",
+		companyUrl: PROJECTS.chargespot.url,
+		location: "Delhi, India",
+		period: "August 2023 - December 2026",
+		summary:
+			"Owned the Chargespot EV trip planner in Flutter, live on the App Store and Google Play, and built its website in Next.js. Added Django backend work in 2026.",
+		description: [
+			"Owned the Chargespot EV trip planner end to end in Flutter: one codebase, live on the App Store and Google Play, covering trip planning with charging stops, station maps, turn-by-turn navigation and charging history.",
+			"Built charging Live Activities, Dynamic Island UI and a WidgetKit widget in Swift, bridged into Flutter over MethodChannel.",
+			"Shipped backend work in Django, DRF and PostgreSQL/PostGIS in 2026: station check-in moderation with reporting and author blocking, marketing-push consent, and race-condition guards for home-charging sessions.",
+			"Owned chargespot.app in Next.js and TypeScript, including an EV directory with model guides and comparisons built on a typed vehicle catalogue.",
+			"Designed server-driven UI over REST APIs, so charging status, station data and session history can change without an app release. Added OneSignal push, PostHog analytics and Sentry.",
+			"Ran quality and release: 570 Flutter test files gated in CI, Codemagic pipelines to TestFlight and Google Play, Shorebird over-the-air patches, and English and Hindi localization.",
+			"Co-built the Swift core and Flutter bridge of a Bluetooth OBD SDK that reads live vehicle data, field-tested on a real car.",
+			"Built daily with Claude Code, wrote custom agent skills for release readiness, Sentry triage and QA, and merged AI-written code only after tests and diff review.",
 		],
 		technologies: [
 			"Flutter",
 			"Dart",
+			"Swift",
 			"WidgetKit",
 			"Live Activities",
-			"CarPlay",
-			"MethodChannel",
-			"OneSignal",
-			"PostHog",
-			"Sentry",
+			"Next.js",
+			"TypeScript",
+			"Django",
+			"PostgreSQL",
 		],
 	},
 	{
-		id: 2,
-		title: "Software Engineer (Flutter)",
+		id: 3,
+		title: "Software Engineer, Flutter",
 		company: "Droidsize Technologies",
+		companyUrl: "https://www.droidsize.com/",
 		location: "Delhi, India",
 		period: "October 2022 - July 2023",
+		summary:
+			"Built reusable Flutter components for backend-driven layouts and shipped production screens.",
 		description: [
-			"Engineered modular Flutter UI component libraries that supported server-driven dynamic UI layouts and remote content delivery.",
-			"Styled and shipped production screens and wired backend REST endpoints with optimized state management and offline-first caching.",
-			"Collaborated in sprint planning, architecture reviews, and delivery using Git, GitLab, Jira, and Linear.",
+			"Built reusable Flutter components that let the backend drive UI layouts dynamically (server-driven UI).",
+			"Shipped production screens wired to backend-driven content, working with Firebase, GitLab, Jira and Linear.",
 		],
 		technologies: ["Flutter", "Dart", "Firebase", "GitLab", "Jira", "Linear"],
 	},
 	{
-		id: 3,
+		id: 4,
 		title: "iOS Developer",
-		company: "Eyemyeye.com",
-		location: "Gurugram, Haryana, India",
-		period: "August 2021 - October 2022",
+		company: "EyeMyEye",
+		location: "Gurugram, India",
+		period: "October 2021 - October 2022",
+		summary:
+			"Built the EyeMyEye iOS app from scratch on a VIPER architecture and kept it 99% crash-free.",
 		description: [
-			"Built the flagship EyeMyEye iOS e-commerce application from the ground up, establishing a modular VIPER architecture.",
-			"Shipped multiple production App Store releases while maintaining a 99%+ crash-free user session benchmark.",
-			"Coordinated closely with Product, UX, QA, and Android teams to establish UI design parity, API contracts, and release velocity.",
+			"Built the EyeMyEye iOS app from scratch on a VIPER architecture.",
+			"Shipped regular App Store releases and kept the app 99% crash-free.",
+			"Worked with PM, QA and UX, and kept feature parity with the Android team.",
 		],
 		technologies: ["Swift", "iOS", "VIPER", "UIKit", "REST APIs", "App Store"],
 	},
 	{
-		id: 4,
-		title: "Lead iOS Engineer (promoted from iOS Developer)",
+		id: 5,
+		title: "iOS Developer",
 		company: "DailyObjects",
 		location: "New Delhi, India",
-		period: "July 2019 - August 2021",
+		period: "October 2019 - August 2021",
 		description: [
-			"Promoted to Lead iOS Engineer in January 2020 after joining as iOS Developer in July 2019.",
-			"Led the comprehensive revamp of the DailyObjects iOS shopping app (achieving a 4.7-star App Store rating): API-driven personalized discovery feeds, dynamic dark mode, and rich interactive push notifications via FCM.",
-			"Enforced clean architecture using the Coordinator pattern, protocol-oriented programming, and robust RESTful networking.",
-			"Expanded automated unit and UI test coverage to 40%+, established code review guidelines, and mentored junior engineers on the mobile team.",
+			"Redeveloped the DailyObjects iOS shopping app, now rated 4.7 stars on the App Store.",
+			"Built API-driven personalized content, FCM rich push notifications, and light and dark mode across the app.",
+			"Raised unit and UI test coverage to 40%+.",
+			"Joined as an iOS intern in July 2019, and continued as a freelance iOS developer until December 2021.",
 		],
 		technologies: [
 			"Swift",
@@ -169,28 +204,20 @@ export const experience = [
 			"Coordinator Pattern",
 			"REST APIs",
 			"FCM",
-			"Crashlytics",
 			"Unit Testing",
 		],
 	},
 	{
-		id: 5,
+		id: 6,
 		title: "iOS Developer",
-		company: "Startxlabs Technologies",
+		company: "StartxLabs Technologies",
 		location: "New Delhi, India",
-		period: "May 2018 - June 2019",
+		period: "May 2018 - May 2019",
 		description: [
-			"Developed modular, reusable iOS components, app rating prompts, and social sharing features across client applications.",
-			"Mentored junior developers on Swift best practices and assisted in technical project transitions and client handoffs.",
+			"Built reusable components other developers dropped into their screens, plus app rating and share features.",
+			"Mentored junior developers and handed a project over to a new lead.",
 		],
-		technologies: [
-			"Swift",
-			"iOS",
-			"UIKit",
-			"REST APIs",
-			"Reusable Components",
-			"Mentorship",
-		],
+		technologies: ["Swift", "iOS", "UIKit", "REST APIs"],
 	},
 ];
 
@@ -206,74 +233,65 @@ export interface PublishedApp {
 export const publishedApps: PublishedApp[] = [
 	{
 		name: "Chargespot",
-		role: "Mobile & Real-Time EV Platform (Flutter, iOS & Android)",
+		role: "Flutter, iOS & Android",
 		url: PROJECTS.chargespot.url,
 		appStore: PROJECTS.chargespot.appStoreUrl,
 		playStore: PROJECTS.chargespot.playStoreUrl,
-		note: "EV charging companion with real-time station availability, interactive maps, WidgetKit Live Activities, and CarPlay integration.",
+		note: "EV trip planner and charging app for India, with charging stops, station maps, turn-by-turn navigation and Live Activities.",
 	},
 	{
 		name: "Repo Press",
 		role: "Full-Stack Web (Next.js, TypeScript, Convex)",
 		url: "https://repo-press.vercel.app/",
-		note: "Git-native MDX block editor connecting to GitHub repositories with instant rendering and zero vendor lock-in.",
+		note: "Open-source, Git-native CMS with a visual MDX editor and a draft-to-publish workflow that commits to GitHub.",
 	},
 	{
 		name: "Domain Collective",
 		role: "Full-Stack Web (Next.js, PostgreSQL, BullMQ, Redis)",
 		url: "https://collective.domains/",
-		note: "Unified multi-registrar domain portfolio management platform with automated background sync and bulk operations.",
+		note: "Multi-registrar domain portfolio management with automated background sync and bulk operations.",
 	},
 	{
 		name: "OpenTribe",
 		role: "Web3 Full-Stack (Next.js, TypeScript, Polkadot)",
 		url: "https://opentribe.io/",
-		note: "Decentralized talent marketplace connecting developers and organizations within the Polkadot ecosystem.",
+		note: "Talent marketplace connecting developers and organizations in the Polkadot ecosystem.",
 	},
 	{
 		name: "DailyObjects",
-		role: "Lead iOS Engineer (Swift, UIKit)",
-		appStore: "https://apps.apple.com/app/id1141900369",
+		role: "iOS (Swift, UIKit)",
+		appStore: "https://apps.apple.com/in/app/dailyobjects/id1141900369",
 		playStore: "https://play.google.com/store/apps/details?id=com.dailyobjects",
-		note: "High-scale e-commerce shopping app (4.7-star rating on the App Store) with personalized feeds and rich push notifications.",
-	},
-	{
-		name: "EyeMyEye",
-		role: "iOS Developer (Swift, VIPER)",
-		appStore: "https://apps.apple.com/app/id1614376688",
-		playStore:
-			"https://play.google.com/store/apps/details?id=com.eyemyeye.emeapp",
-		note: "Full-featured eyewear e-commerce mobile application built from greenfield to production with 99%+ crash-free stability.",
+		note: "Shopping app rated 4.7 stars on the App Store, with personalized content and rich push notifications.",
 	},
 ];
 
 export const education = [
 	{
 		id: 1,
-		degree: "Bachelor of Computer Applications (BCA)",
-		school: "Punjab Technical University",
-		period: "2014 - 2017",
-		description:
-			"Core computer science, software engineering principles, algorithms, and application development.",
+		degree: "Bachelor of Arts (Honours) in English",
+		school: "University of Delhi",
+		period: "2013 - 2016",
 	},
 	{
 		id: 2,
-		degree: "DOEACC 'A' Level Certificate",
-		school: "NIELIT / DOEACC Society",
-		period: "2018",
-		description:
-			"Advanced Diploma in Computer Applications, object-oriented design, systems analysis, and data structures.",
+		degree: "Class XII (Senior Secondary, CBSE)",
+		school: "Ramjas Senior Secondary School No. 2, Anand Parbat, New Delhi",
+		period: "2013",
+	},
+	{
+		id: 3,
+		degree: "Class X (Secondary, CBSE)",
+		school: "Ramjas Senior Secondary School No. 2, Anand Parbat, New Delhi",
+		period: "2010",
 	},
 ];
 
-export const AVAILABILITY = {
-	// experience[0] is the current role, said in one line.
-	now: "Building the Chargespot EV charging platform in Flutter, live on the App Store and Google Play.",
-	openTo:
-		"Open to mobile and full-stack contract work. No agencies or generic dev-shop briefs.",
-	// Phrased without a start date on purpose: the previous "from July 2026" was
-	// a future date when it was written and reads as an unrevisited page now that
-	// it is past. This sentence stays true without needing maintenance.
-	// The \u00a0 pair keeps "IST \u00b1 3h" on one line, as the JSX &nbsp; did.
-	from: "Available now for freelance and contract work. Remote or hybrid within IST\u00a0\u00b1\u00a03h.",
+// Short personal lines that /about, /resume, /contact and llms.txt share.
+export const PROFILE = {
+	now: "Deputy Manager, Platform Engineer at DriveX Mobility (Onro Rentals), since December 2026.",
+	outsideWork: "Basketball, coffee chats, and trying out new AI tools.",
+	languages: "Hindi (native) and English.",
+	contact:
+		"Questions about my work, mobile apps, or a project on this site are all welcome.",
 } as const;

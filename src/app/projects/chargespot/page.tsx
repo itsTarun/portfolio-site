@@ -27,13 +27,14 @@ const technologies = [
 	"Razorpay",
 	"Firebase Auth + FCM",
 	"Isar DB",
+	"Django",
 	"PostgreSQL",
 	"Provider",
 ];
 
 const keyFeatures = [
 	"iOS Live Activities with Dynamic Island support",
-	"AI-powered trip planning for optimized routes",
+	"Trip planning that adds charging stops for your car",
 	"Offline-first architecture with Isar DB",
 ];
 
@@ -44,11 +45,11 @@ const projectData = PROJECTS.chargespot;
 export const metadata: Metadata = createProjectMetadata({
 	title: "Chargespot - Flutter EV Charging Platform",
 	description:
-		"EV charging station finder for India, built in Flutter. Real-time discovery, AI trip planning, iOS Live Activities, and multi-wallet in-app payments.",
+		"EV charging station finder for India, built in Flutter. Real-time discovery, trip planning, iOS Live Activities, and multi-wallet in-app payments.",
 	path: "/projects/chargespot",
 	ogTitle: "Chargespot - EV Charging Platform",
 	ogDescription:
-		"Comprehensive EV charging station finder and management platform for India.",
+		"EV trip planner and charging app for India, live on the App Store and Google Play.",
 });
 
 export default function ChargespotPage() {
@@ -170,12 +171,10 @@ export default function ChargespotPage() {
 									</p>
 								</div>
 								<div>
-									<h3 className="mb-1 text-sm font-semibold">
-										AI-Powered Trip Planning
-									</h3>
+									<h3 className="mb-1 text-sm font-semibold">Trip Planning</h3>
 									<p className="text-sm text-muted-foreground leading-relaxed">
-										Optimize multi-stop routes with intelligent charging
-										waypoints based on vehicle range and station availability.
+										Plans charging stops along the route, with battery level at
+										each stop for your exact car.
 									</p>
 								</div>
 							</div>
@@ -185,8 +184,8 @@ export default function ChargespotPage() {
 							<h2 className="mb-6 text-2xl font-semibold">Technologies Used</h2>
 							<div className="mb-4">
 								<p className="text-muted-foreground">
-									Built with Flutter for cross-platform mobile development,
-									integrated Google Maps for real-time navigation, Firebase for
+									Built with Flutter for cross-platform mobile development, with
+									Google Maps for navigation, Django and PostgreSQL on the
 									backend, and Razorpay for payments.
 								</p>
 							</div>
@@ -236,17 +235,10 @@ export default function ChargespotPage() {
 									</a>
 								) : (
 									"Google Play"
-								)}
-								, covering 50+ active charging stations across India. Every
-								production release goes through hands-on QA on physical iOS and
-								Android devices before shipping to EV drivers.
-								{/* TODO(tarun): this section describes process, not outcome.
-								    It needs one verifiable number you can stand behind — a
-								    crash-free rate and the window it covers, a session count,
-								    a store rating, or time-to-first-charge. The previous copy
-								    claimed "crash-free from day one" with no rate and no
-								    window, which is the kind of claim a technical client will
-								    ask you to back up. */}
+								)}{" "}
+								in India. I worked on it as founding engineer at Charge23 Labs
+								from August 2023 to December 2026. The app had 570 Flutter test
+								files gated in CI.
 							</p>
 						</div>
 

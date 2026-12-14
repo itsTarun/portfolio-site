@@ -6,11 +6,11 @@ brand
 
 ## Users
 
-Mobile-focused clients, startup CTOs, and engineering leads who need iOS or Flutter expertise. Also: potential full-time employers, OSS collaborators, and developers who discovered Tarun through writing or a project. They arrive with varying levels of technical depth — some want to verify capability before sending a hire inquiry; others are peers evaluating craft. Common context: opening the site on mobile to check out someone they just heard about, or desk-first review during a hiring search.
+Engineering peers, colleagues, OSS collaborators, and people who found Tarun through a project. They arrive with varying levels of technical depth. Common context: opening the site on mobile to check out someone they just heard about, or a desk-first read of the resume and projects.
 
 ## Product Purpose
 
-Personal portfolio for Tarun — a mobile & full-stack engineer building iOS, Flutter, and web applications (2018–present), specializing in architecture, release quality, and R&D. The site's job is threefold with roughly equal weight: attract freelance/contract clients, signal credibility to full-time employers, and build an ongoing public presence for writing and open-source work. Success looks like someone arriving uncertain and leaving with no remaining doubt about capability and style.
+Personal portfolio for Tarun, a mobile-first engineer building apps since 2018 in native iOS and Flutter, with web and backend work alongside. Tarun has worked full time at DriveX Mobility since December 2026, so the site does not advertise freelance or contract availability. Its job is to keep an accurate public record of experience and projects, and to give people a simple way to get in touch. Success looks like someone arriving uncertain and leaving with no remaining doubt about capability and style.
 
 ## Brand Personality
 
@@ -27,7 +27,7 @@ Precise, Reliable, Bold. The same qualities Tarun builds into his apps — stabl
 
 1. **Build as evidence** — design choices should demonstrate the same qualities as the apps: precision, restraint, and nothing breaking. The site should feel like software that ships.
 2. **Bold without aggression** — the neo-brutalist vocabulary (hard borders, offset shadows, tight radius) signals authority and intention, not hostility. Force without loudness.
-3. **Work earns the page** — projects, writing, and the timeline are the product. No section exists to pad the visual weight; every element has a job.
+3. **Work earns the page** — projects and the timeline are the product. No section exists to pad the visual weight; every element has a job.
 4. **Direct, not decorative** — copy is confident and specific. No hedging adjectives, no "passionate about building amazing experiences." State facts.
 5. **Reliability is visible** — speed, accessibility, and graceful fallbacks aren't afterthoughts. A 99% crash-free rate claim means nothing if the page lags or breaks.
 

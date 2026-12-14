@@ -9,11 +9,11 @@ export default function Image() {
 		eyebrow: "Engineering Profile",
 		title: "About Me",
 		subtitle:
-			"Mobile & Full-Stack Engineer focused on iOS, Flutter, and web architecture with 8+ years shipping production apps.",
+			"Mobile-first engineer from Delhi. Native iOS, then Flutter, with web and backend work alongside.",
 		badge: "8+ Years · Since 2018",
 		pathLabel: "/about",
 		footerText: "Swift  ·  Dart / Flutter  ·  TypeScript  ·  Node.js",
-		footerRightText: "5 Teams · 3 Platforms",
+		footerRightText: "6 Teams · 3 Platforms",
 		titleFontSize: 78,
 		visualVariant: "hybrid",
 		panelTitle: "Engineering",
@@ -22,7 +22,7 @@ export default function Image() {
 			{ label: "Web Platforms", value: "Next.js · Node" },
 		],
 		floatingMetrics: [
-			{ value: "5", label: "Product Teams" },
+			{ value: "6", label: "Product Teams" },
 			{ value: "3", label: "Platforms" },
 		],
 	});

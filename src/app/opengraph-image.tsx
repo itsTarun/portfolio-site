@@ -9,8 +9,8 @@ export default function Image() {
 		eyebrow: "Mobile & Full-Stack Engineer",
 		title: "Tarun",
 		subtitle:
-			"8+ years turning R&D into fast iOS, Flutter, and Next.js releases teams trust.",
-		badge: "Available for select work",
+			"Building mobile apps since 2018 in native iOS and Flutter, with web and backend work alongside.",
+		badge: "Now at DriveX Mobility",
 		footerText: "iOS  ·  Flutter  ·  Next.js  ·  TypeScript",
 		footerRightText: "Based in India (IST)",
 		titleFontSize: 88,
@@ -23,7 +23,7 @@ export default function Image() {
 		],
 		floatingMetrics: [
 			{ value: "8+", label: "Years Building" },
-			{ value: "99%", label: "Crash-Free Rate" },
+			{ value: "6", label: "Product Teams" },
 		],
 	});
 }

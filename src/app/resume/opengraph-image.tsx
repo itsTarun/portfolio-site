@@ -12,7 +12,7 @@ export default function Image() {
 			"Mobile & Full-Stack Engineer: work history, skills, live App Store & Google Play releases, and PDF download.",
 		badge: "2018 - Present",
 		pathLabel: "/resume",
-		footerText: "Chargespot  ·  DailyObjects  ·  EyeMyEye  ·  App Store & Play",
+		footerText: "DriveX  ·  Chargespot  ·  EyeMyEye  ·  DailyObjects",
 		footerRightText: "PDF Available",
 		titleFontSize: 82,
 		visualVariant: "mobile",
@@ -20,7 +20,7 @@ export default function Image() {
 		panelRows: [
 			{ label: "Chargespot", value: "App Store · Play", live: true },
 			{ label: "DailyObjects", value: "4.7 App Store" },
-			{ label: "EyeMyEye", value: "99%+ Crash-Free" },
+			{ label: "EyeMyEye", value: "99% Crash-Free" },
 		],
 	});
 }

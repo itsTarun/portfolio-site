@@ -24,9 +24,17 @@ import vercelConfig from "./vercel.json";
 // to its fallback paragraph — and nothing local catches it, because `next start`
 // does not read vercel.json. 'self' keeps the legacy plugin vector shut to every
 // other origin while letting the same-origin PDF render.
+//
+// WHY /resume.pdf HAS ITS OWN RULE:
+// The embed also needs the PDF's own response to allow framing. A PDF sent with
+// frame-ancestors 'none' or X-Frame-Options: DENY shows up blank on /resume. The
+// two rules never match the same path, so no header is ever sent twice.
 
 const allRoutesRule = vercelConfig.headers.find(
-	(rule) => rule.source === "/(.*)",
+	(rule) => rule.source === "/((?!resume\\.pdf$).*)",
+);
+const pdfRule = vercelConfig.headers.find(
+	(rule) => rule.source === "/resume.pdf",
 );
 
 function headerValue(key: string) {
@@ -55,6 +63,34 @@ describe("vercel.json headers configuration", () => {
 		expect(headerValue("Permissions-Policy")).toBe(
 			"camera=(), microphone=(), geolocation=(), interest-cohort=()",
 		);
+	});
+
+	it("lets only this site frame the resume PDF, with every other header unchanged", () => {
+		const relaxed = allRoutesRule?.headers.map(({ key, value }) => ({
+			key,
+			value:
+				key === "X-Frame-Options"
+					? "SAMEORIGIN"
+					: value.replace("frame-ancestors 'none'", "frame-ancestors 'self'"),
+		}));
+
+		expect(pdfRule?.headers).toEqual(relaxed);
+	});
+
+	it("gives every path exactly one header rule", () => {
+		const matches = (path: string) =>
+			vercelConfig.headers.filter((rule) =>
+				new RegExp(`^${rule.source}$`).test(path),
+			);
+
+		for (const path of [
+			"/",
+			"/resume",
+			"/resume.pdf",
+			"/projects/chargespot",
+		]) {
+			expect(matches(path), path).toHaveLength(1);
+		}
 	});
 
 	it("allows the required analytics hosts without advertising hosts", () => {

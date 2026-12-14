@@ -7,22 +7,22 @@ export const contentType = "image/png";
 
 export default function Image() {
 	return createPageOgImage({
-		eyebrow: "Freelance & Contract",
+		eyebrow: "Contact",
 		title: "Get In Touch",
 		subtitle:
-			"Open to mobile and full-stack contract work, remote or hybrid within 3h of IST.",
-		badge: "Direct Inquiry",
+			"Questions about my work, mobile apps, or a project on this site are all welcome.",
+		badge: "Say Hello",
 		pathLabel: "/contact",
 		accentText: CONTACT_EMAIL,
 		accentColor: "#38bdf8",
-		footerRightText: "Replies in 1 business day",
+		footerRightText: "Form or email",
 		titleFontSize: 74,
 		visualVariant: "web",
-		panelTitle: "Contract & Advisory",
+		panelTitle: "Good Topics",
 		panelRows: [
-			{ label: "Availability", value: "Open Now", live: true },
-			{ label: "Timezone", value: "IST +/- 3h" },
-			{ label: "Focus", value: "Mobile & Web" },
+			{ label: "Mobile", value: "Flutter · iOS" },
+			{ label: "Web", value: "Next.js" },
+			{ label: "AI tools", value: "Claude Code" },
 		],
 	});
 }

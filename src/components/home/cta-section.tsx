@@ -1,5 +1,6 @@
 import { ArrowRight, Github, Linkedin, Mail, Twitter } from "lucide-react";
 import Link from "next/link";
+import { PROFILE } from "@/app/resume/resume-data";
 import { ScrollReveal } from "@/components/animation/scroll-reveal";
 import { Button } from "@/components/ui/button";
 import { CONTACT_EMAIL_MAILTO, SOCIAL_LINKS } from "@/lib/site-config";
@@ -34,11 +35,10 @@ export function CtaSection() {
 				<ScrollReveal>
 					<div className="mx-auto max-w-3xl text-center">
 						<h2 className="mb-6 text-5xl md:text-7xl font-bold tracking-tighter text-foreground text-balance">
-							Ready to build?
+							Want to talk?
 						</h2>
 						<p className="mb-10 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-							I help teams ship thoughtful mobile and web applications with
-							confident UX, clean engineering, and stable release quality.
+							{PROFILE.contact}
 						</p>
 
 						<div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">

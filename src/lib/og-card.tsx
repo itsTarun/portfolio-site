@@ -349,14 +349,14 @@ function MobileWireframe({
 					}
 					footerLeft={
 						panelTitle === "Published Apps"
-							? "Crash-Free"
+							? "App Store"
 							: panelTitle === "Engineering"
 								? "Experience"
 								: "Release Health"
 					}
 					footerRight={
 						panelTitle === "Published Apps"
-							? "99%+"
+							? "Google Play"
 							: panelTitle === "Engineering"
 								? "8+ Years"
 								: "Production"

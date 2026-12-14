@@ -1,3 +1,9 @@
+import {
+	education,
+	experience,
+	PROFILE,
+	skills,
+} from "@/app/resume/resume-data";
 import { PROJECTS } from "@/config/projects";
 import {
 	CONTACT_EMAIL,
@@ -28,24 +34,37 @@ function getProjectLines(): string[] {
 				.filter(Boolean)
 				.join(", ");
 
-			return `- [${project.name}](${BASE_URL}/projects/${project.slug}) — ${project.tagline} (live product: ${project.url})${storeLinks ? ` (${storeLinks})` : ""}`;
+			return `- [${project.name}](${BASE_URL}/projects/${project.slug}): ${project.tagline} (live product: ${project.url})${storeLinks ? ` (${storeLinks})` : ""}`;
 		});
 }
 
 export function buildLlmsTxt(): string {
 	return [
-		"# Tarun — Mobile & Full-Stack Engineer",
+		"# Tarun: Mobile & Full-Stack Engineer",
 		"",
 		"> Mobile & Full-Stack Engineer focused on mobile and web platforms, clean architecture, and stable releases.",
 		"",
 		"## About",
-		"Mobile & Full-Stack Engineer based in Delhi, India, building and shipping iOS, Flutter, and web products since 2018.",
+		"Mobile-first engineer from Delhi, India. Building mobile apps since 2018 in native iOS and Flutter, with web and backend work alongside.",
+		`Now: ${PROFILE.now}`,
+		`Outside work: ${PROFILE.outsideWork}`,
+		`Languages: ${PROFILE.languages}`,
 		"",
 		"## Projects",
 		...getProjectLines(),
 		"",
 		"## Skills",
-		"Flutter, Dart, Swift, iOS, Android, Next.js, React, TypeScript, Node.js, UIKit, SwiftUI, WidgetKit, VIPER, Clean Architecture, REST APIs, PostgreSQL, Prisma, Sentry, App Store, Git",
+		...skills.map((group) => `- ${group.category}: ${group.items.join(", ")}`),
+		"",
+		"## Experience",
+		...experience.map(
+			(job) => `- ${job.title}, ${job.company} (${job.period})`,
+		),
+		"",
+		"## Education",
+		...education.map(
+			(item) => `- ${item.degree}, ${item.school} (${item.period})`,
+		),
 		"",
 		"## Links",
 		`- About: ${BASE_URL}/about`,

@@ -28,7 +28,7 @@ const flagshipProjects: FlagshipProject[] = [
 		imageAlt:
 			"Chargespot marketing site hero reading 'Anywhere is in range.', showing a map of Delhi, mobile EV charging app screen, vehicle card, and live charger status",
 		description:
-			"EV charging station finder and management platform for India. Real-time station discovery, AI-powered trip planning, live charging sessions with iOS Dynamic Island, and multi-wallet payments.",
+			"EV charging station finder and management platform for India. Real-time station discovery, trip planning with charging stops, live charging sessions with iOS Dynamic Island, and multi-wallet payments.",
 		technologies: [
 			"Flutter",
 			"Dart",
@@ -45,7 +45,7 @@ const flagshipProjects: FlagshipProject[] = [
 		],
 		highlights: [
 			"iOS Live Activities & Widgets",
-			"AI-Powered Trip Planning",
+			"Trip Planning with Charging Stops",
 			"100% Bilingual Support (EN/HI)",
 			"Multi-Wallet Integration",
 			"Offline-First Architecture",
@@ -129,7 +129,7 @@ const flagshipProjects: FlagshipProject[] = [
 		imageAlt:
 			"Repo Press promo card reading 'Git-native MDX editing', above a mock list of .mdx files including README and getting-started",
 		description:
-			"Git-native MDX editing with a Notion-like experience for GitHub-hosted content. Connects to your repositories and keeps everything in Git — your content, your history, your rules.",
+			"Git-native MDX editing with a Notion-like experience for GitHub-hosted content. Connects to your repositories and keeps everything in Git: your content, your history, your rules.",
 		technologies: [
 			"Convex",
 			"Next.js",
