@@ -216,36 +216,6 @@ export default function OpenTribePage() {
 							<NumberedFeatureList features={keyFeatures} />
 						</div>
 
-						<div className="mb-12 neo-panel p-8">
-							<h2 className="mb-4 text-2xl font-semibold">Results</h2>
-							<div className="grid gap-6 md:grid-cols-3">
-								<div>
-									<div className="mb-2 text-4xl font-semibold text-foreground">
-										1,200+
-									</div>
-									<div className="text-sm text-muted-foreground">
-										Active contributors
-									</div>
-								</div>
-								<div>
-									<div className="mb-2 text-4xl font-semibold text-foreground">
-										$500k+
-									</div>
-									<div className="text-sm text-muted-foreground">
-										In grants & bounties
-									</div>
-								</div>
-								<div>
-									<div className="mb-2 text-4xl font-semibold text-foreground">
-										50+
-									</div>
-									<div className="text-sm text-muted-foreground">
-										Web3 organizations
-									</div>
-								</div>
-							</div>
-						</div>
-
 						<div className="mb-12 neo-panel p-6">
 							<h2 className="mb-4 text-2xl font-semibold">What I Learned</h2>
 							<div className="grid gap-4 md:grid-cols-2">

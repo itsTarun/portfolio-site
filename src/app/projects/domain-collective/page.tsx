@@ -214,36 +214,6 @@ export default function DomainCollectivePage() {
 							<NumberedFeatureList features={keyFeatures} />
 						</div>
 
-						<div className="mb-12 neo-panel p-8">
-							<h2 className="mb-4 text-2xl font-semibold">Results</h2>
-							<div className="grid gap-6 md:grid-cols-3">
-								<div>
-									<div className="mb-2 text-4xl font-semibold text-foreground">
-										8,500+
-									</div>
-									<div className="text-sm text-muted-foreground">
-										Domains managed
-									</div>
-								</div>
-								<div>
-									<div className="mb-2 text-4xl font-semibold text-foreground">
-										84%
-									</div>
-									<div className="text-sm text-muted-foreground">
-										API call reduction
-									</div>
-								</div>
-								<div>
-									<div className="mb-2 text-4xl font-semibold text-foreground">
-										99.8%
-									</div>
-									<div className="text-sm text-muted-foreground">
-										System uptime
-									</div>
-								</div>
-							</div>
-						</div>
-
 						<div className="mb-12 neo-panel p-6">
 							<h2 className="mb-4 text-2xl font-semibold">What I Learned</h2>
 							<div className="grid gap-4 md:grid-cols-2">
