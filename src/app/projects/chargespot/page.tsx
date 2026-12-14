@@ -24,7 +24,6 @@ const technologies = [
 	"Google Navigation SDK",
 	"Geolocator",
 	"OCPP / WebSockets",
-	"Razorpay",
 	"Firebase Auth + FCM",
 	"Isar DB",
 	"Django",
@@ -45,7 +44,7 @@ const projectData = PROJECTS.chargespot;
 export const metadata: Metadata = createProjectMetadata({
 	title: "Chargespot - Flutter EV Charging Platform",
 	description:
-		"EV charging station finder for India, built in Flutter. Real-time discovery, trip planning, iOS Live Activities, and multi-wallet in-app payments.",
+		"EV charging station finder for India, built in Flutter. Real-time discovery, trip planning, and iOS Live Activities.",
 	path: "/projects/chargespot",
 	ogTitle: "Chargespot - EV Charging Platform",
 	ogDescription:
@@ -185,8 +184,8 @@ export default function ChargespotPage() {
 							<div className="mb-4">
 								<p className="text-muted-foreground">
 									Built with Flutter for cross-platform mobile development, with
-									Google Maps for navigation, Django and PostgreSQL on the
-									backend, and Razorpay for payments.
+									Google Maps for navigation, and Django and PostgreSQL on the
+									backend.
 								</p>
 							</div>
 							<div className="flex flex-wrap gap-2">

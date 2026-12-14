@@ -28,7 +28,7 @@ const flagshipProjects: FlagshipProject[] = [
 		imageAlt:
 			"Chargespot marketing site hero reading 'Anywhere is in range.', showing a map of Delhi, mobile EV charging app screen, vehicle card, and live charger status",
 		description:
-			"EV charging station finder and management platform for India. Real-time station discovery, trip planning with charging stops, live charging sessions with iOS Dynamic Island, and multi-wallet payments.",
+			"EV charging station finder and management platform for India. Real-time station discovery, trip planning with charging stops, and live charging sessions with iOS Dynamic Island.",
 		technologies: [
 			"Flutter",
 			"Dart",
@@ -37,7 +37,6 @@ const flagshipProjects: FlagshipProject[] = [
 			"Google Navigation SDK",
 			"Geolocator",
 			"OCPP / WebSockets",
-			"Razorpay",
 			"Firebase Auth + FCM",
 			"Isar DB",
 			"PostgreSQL",
@@ -47,7 +46,6 @@ const flagshipProjects: FlagshipProject[] = [
 			"iOS Live Activities & Widgets",
 			"Trip Planning with Charging Stops",
 			"100% Bilingual Support (EN/HI)",
-			"Multi-Wallet Integration",
 			"Offline-First Architecture",
 		],
 		githubUrl: PROJECTS.chargespot.githubUrl,
