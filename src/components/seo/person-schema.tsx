@@ -1,3 +1,4 @@
+import { education, experience } from "@/app/resume/resume-data";
 import { SITE_URL, SOCIAL_PROFILE_URLS } from "@/lib/site-config";
 import { JsonLdScript } from "./json-ld-script";
 
@@ -9,22 +10,24 @@ export function PersonSchema() {
 		name: "Tarun",
 		url: SITE_URL,
 		image: `${SITE_URL}/images/headshot.webp`,
-		jobTitle: "Mobile & Full-Stack Engineer",
+		jobTitle: experience[0].title,
 		description:
 			"Mobile & Full-Stack Engineer focused on iOS, Flutter, and web applications, stability, and release quality.",
 		sameAs: SOCIAL_PROFILE_URLS,
 		worksFor: {
-			"@id": `${SITE_URL}/#organization`,
+			"@type": "Organization",
+			name: "DriveX Mobility Pvt. Ltd.",
+			url: experience[0].companyUrl,
 		},
 		alumniOf: {
 			"@type": "CollegeOrUniversity",
-			name: "Punjab Technical University",
+			name: education[0].school,
 		},
 		knowsAbout: [
 			"Mobile App Development",
 			"Full-Stack Development",
 			"iOS Development",
-			"Android Development",
+
 			"Flutter",
 			"Dart",
 			"Swift",
@@ -39,8 +42,7 @@ export function PersonSchema() {
 			"Clean Architecture",
 			"REST APIs",
 			"PostgreSQL",
-			"Prisma",
-			"Firebase",
+			"Django",
 			"Sentry",
 		],
 	};

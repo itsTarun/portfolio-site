@@ -14,9 +14,9 @@ import {
 	TWITTER_HANDLE,
 } from "@/lib/site-config";
 import {
-	AVAILABILITY,
 	education,
 	experience,
+	PROFILE,
 	publishedApps,
 	RESUME_HEADLINE,
 	RESUME_SUMMARY,
@@ -69,14 +69,14 @@ export default function ResumePage() {
 					<div className="mx-auto max-w-4xl">
 						<Breadcrumb items={toBreadcrumbItems(breadcrumbs)} />
 						<div className="animate-rise mb-12">
-							<h1 className="section-title">Tarun — Resume</h1>
+							<h1 className="section-title">Tarun: Resume</h1>
 							<p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
 								{RESUME_HEADLINE}
 							</p>
 							<p className="section-subtitle mt-4 max-w-2xl">
-								Mobile & Full-Stack Engineer with 8+ years turning R&D into fast
-								iOS, Flutter, and Next.js releases teams trust. The full history
-								is below; the PDF is the same thing, printed.
+								Building mobile apps since 2018, first in native iOS and then in
+								Flutter, with web and backend work alongside. The full history
+								is below, and there is a PDF to print or save.
 							</p>
 							<div className="mt-8 flex flex-wrap items-center gap-3">
 								<Button asChild>
@@ -99,16 +99,13 @@ export default function ResumePage() {
 								<h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
 									Now
 								</h2>
-								<p className="mt-3 leading-relaxed">{AVAILABILITY.now}</p>
+								<p className="mt-3 leading-relaxed">{PROFILE.now}</p>
 							</div>
 							<div className="neo-panel p-6">
 								<h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-									Open to
+									Languages
 								</h2>
-								<p className="mt-3 leading-relaxed">{AVAILABILITY.openTo}</p>
-								<p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-									{AVAILABILITY.from}
-								</p>
+								<p className="mt-3 leading-relaxed">{PROFILE.languages}</p>
 							</div>
 						</section>
 
@@ -162,13 +159,17 @@ export default function ResumePage() {
 												<li key={`${exp.id}-${item}`}>{item}</li>
 											))}
 										</ul>
-										<div className="flex flex-wrap gap-2">
-											{exp.technologies.map((tech) => (
-												<Badge key={tech} variant="outline">
-													{tech}
-												</Badge>
-											))}
-										</div>
+										{exp.technologies.length > 0 ? (
+											<div className="flex flex-wrap gap-2">
+												{" "}
+												{exp.technologies.map((tech) => (
+													<Badge key={tech} variant="outline">
+														{" "}
+														{tech}{" "}
+													</Badge>
+												))}{" "}
+											</div>
+										) : null}
 									</article>
 								))}
 							</div>
@@ -249,11 +250,6 @@ export default function ResumePage() {
 												<p className="text-sm text-muted-foreground">
 													{edu.period}
 												</p>
-												{edu.description ? (
-													<p className="mt-2 text-muted-foreground leading-relaxed">
-														{edu.description}
-													</p>
-												) : null}
 											</div>
 										</div>
 									</div>

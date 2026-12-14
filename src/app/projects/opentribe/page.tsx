@@ -1,6 +1,5 @@
 import {
 	Blocks,
-	Clock,
 	ExternalLink,
 	LayoutDashboard,
 	LinkIcon,
@@ -103,12 +102,7 @@ export default function OpenTribePage() {
 								<Badge variant="outline">Web3</Badge>
 								<Badge variant="outline">Community Platform</Badge>
 							</div>
-							{projectData.projectDuration && (
-								<div className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
-									<Clock className="h-4 w-4" />
-									<span>Project duration: {projectData.projectDuration}</span>
-								</div>
-							)}
+
 							<div>
 								<Button asChild>
 									<a

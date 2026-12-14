@@ -39,7 +39,7 @@ const technologies = [
 const keyFeatures = [
 	"Connect to any GitHub repository and browse MDX/Markdown files.",
 	"Notion-like block editor for a familiar, distraction-free writing experience.",
-	"All content stays in Git — full history, diffs, and branching included.",
+	"All content stays in Git: full history, diffs, and branching included.",
 	"No proprietary database or vendor lock-in; move away any time.",
 	"Instant preview of rendered MDX content alongside the editor.",
 ];
@@ -53,7 +53,7 @@ export const metadata: Metadata = createProjectMetadata({
 	path: "/projects/repo-press",
 	ogTitle: "Repo Press - Git-native MDX Editor",
 	ogDescription:
-		"A Notion-like MDX editing experience that keeps your content in Git — no proprietary lock-in.",
+		"A Notion-like MDX editing experience that keeps your content in Git, with no proprietary lock-in.",
 });
 
 export default function RepoPressPage() {
@@ -139,7 +139,7 @@ export default function RepoPressPage() {
 								Most headless CMSs store your content in proprietary databases,
 								making it hard to migrate or collaborate with standard developer
 								workflows. Repo Press flips this: your GitHub repository is the
-								CMS, so content lives where your code lives — in Git.
+								CMS, so content lives where your code lives: in Git.
 							</p>
 							<div className="grid gap-4 md:grid-cols-2">
 								<Card>
@@ -162,7 +162,7 @@ export default function RepoPressPage() {
 										<CardTitle>Git as the Source of Truth</CardTitle>
 										<CardDescription>
 											Every edit is a commit. Full version history, branching,
-											and diffs come for free — no extra tooling required.
+											and diffs come for free, with no extra tooling required.
 										</CardDescription>
 									</CardHeader>
 								</Card>
@@ -174,7 +174,7 @@ export default function RepoPressPage() {
 										<CardTitle>Works with Any Repo</CardTitle>
 										<CardDescription>
 											Connect to any GitHub repository to edit MDX or Markdown
-											files — documentation, blogs, or content-driven sites.
+											files: documentation, blogs, or content-driven sites.
 										</CardDescription>
 									</CardHeader>
 								</Card>
@@ -186,7 +186,7 @@ export default function RepoPressPage() {
 										<CardTitle>No Lock-in</CardTitle>
 										<CardDescription>
 											Your content is plain MDX files in your own repo. Stop
-											using Repo Press at any time — your data stays yours.
+											using Repo Press at any time and your data stays yours.
 										</CardDescription>
 									</CardHeader>
 								</Card>

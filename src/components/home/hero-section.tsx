@@ -14,9 +14,9 @@ const socialLinks = [
 
 const stats = [
 	{ id: 1, label: "Years Building", value: 8, suffix: "+" },
-	{ id: 2, label: "Teams", value: 5, suffix: "" },
+	{ id: 2, label: "Teams", value: 6, suffix: "" },
 	{ id: 3, label: "Platforms", value: 3, suffix: "" },
-	{ id: 4, label: "Crash-Free Rate", value: 99, suffix: "%" },
+	{ id: 4, label: "Crash-Free (EyeMyEye)", value: 99, suffix: "%" },
 ];
 
 export function HeroSection() {
@@ -30,7 +30,7 @@ export function HeroSection() {
 							<div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground">
 								<span className="flex items-center gap-1.5">
 									<span className="h-1.5 w-1.5 rounded-full bg-green-500" />
-									Available for select work
+									Now at DriveX Mobility
 								</span>
 								<span className="hidden sm:inline-block text-border">•</span>
 								<span className="hidden sm:inline-block">
@@ -43,10 +43,10 @@ export function HeroSection() {
 							</h1>
 
 							<p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-								I&apos;m Tarun, a mobile &amp; full-stack engineer building iOS,
-								Flutter, and web applications since 2018. I lean into R&amp;D,
-								solid architecture, and hands-on QA to ship stable releases
-								teams trust.
+								I&apos;m Tarun, a mobile-first engineer. I have built apps since
+								2018, in native iOS and then Flutter, and I work on web and
+								backend too. I lean into R&amp;D, solid architecture, and
+								hands-on QA to ship stable releases teams trust.
 							</p>
 						</div>
 

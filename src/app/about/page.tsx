@@ -8,12 +8,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { toBreadcrumbItems } from "@/lib/project-breadcrumbs";
 import { RESUME_DOWNLOAD_LINK_PROPS } from "@/lib/site-config";
-import {
-	AVAILABILITY,
-	education,
-	experience,
-	skills,
-} from "../resume/resume-data";
+import { education, experience, PROFILE, skills } from "../resume/resume-data";
 
 export default function AboutPage() {
 	const breadcrumbs = [
@@ -34,8 +29,8 @@ export default function AboutPage() {
 									Building mobile & full-stack products with clarity.
 								</h1>
 								<p className="section-subtitle mt-4 max-w-2xl">
-									Mobile & Full-Stack Engineer with 8+ years turning R&D into
-									fast iOS, Flutter, and Next.js releases teams trust.
+									Mobile-first engineer from Delhi. Native iOS since 2018, then
+									Flutter, with web and backend work alongside.
 								</p>
 								<div className="mt-8 flex flex-wrap items-center gap-3">
 									<Button asChild>
@@ -71,10 +66,11 @@ export default function AboutPage() {
 							style={{ animationDelay: "120ms" }}
 						>
 							<p className="mb-4 text-lg leading-relaxed">
-								I&apos;m a mobile and full-stack engineer focused on iOS,
-								Flutter, and modern web architectures. Since 2018, I&apos;ve
-								built mobile and web applications and shipped multiple
-								production releases with stability as the north star.
+								I&apos;m Tarun. I started in native iOS in 2018 and moved to
+								Flutter in 2022. Most recently I was founding engineer at
+								Charge23 Labs, where I built the Chargespot app and its website,
+								and worked on the Django backend in 2026. I joined DriveX
+								Mobility in December 2026.
 							</p>
 							<p className="text-lg leading-relaxed text-muted-foreground">
 								I love the R&amp;D phase, clear architecture, and hands-on QA. I
@@ -88,15 +84,15 @@ export default function AboutPage() {
 								<h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
 									Now
 								</h2>
-								<p className="mt-3 leading-relaxed">{AVAILABILITY.now}</p>
+								<p className="mt-3 leading-relaxed">{PROFILE.now}</p>
 							</div>
 							<div className="neo-panel p-6">
 								<h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-									Open to
+									Outside work
 								</h2>
-								<p className="mt-3 leading-relaxed">{AVAILABILITY.openTo}</p>
+								<p className="mt-3 leading-relaxed">{PROFILE.outsideWork}</p>
 								<p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-									{AVAILABILITY.from}
+									Languages: {PROFILE.languages}
 								</p>
 							</div>
 						</ScrollReveal>
@@ -150,13 +146,17 @@ export default function AboutPage() {
 												<li key={`${exp.id}-${item}`}>{item}</li>
 											))}
 										</ul>
-										<div className="flex flex-wrap gap-2">
-											{exp.technologies.map((tech) => (
-												<Badge key={tech} variant="outline">
-													{tech}
-												</Badge>
-											))}
-										</div>
+										{exp.technologies.length > 0 ? (
+											<div className="flex flex-wrap gap-2">
+												{" "}
+												{exp.technologies.map((tech) => (
+													<Badge key={tech} variant="outline">
+														{" "}
+														{tech}{" "}
+													</Badge>
+												))}{" "}
+											</div>
+										) : null}
 									</ScrollReveal>
 								))}
 							</div>
@@ -181,11 +181,6 @@ export default function AboutPage() {
 												<p className="text-sm text-muted-foreground">
 													{edu.period}
 												</p>
-												{edu.description ? (
-													<p className="mt-2 text-muted-foreground leading-relaxed">
-														{edu.description}
-													</p>
-												) : null}
 											</div>
 										</div>
 									</div>
@@ -194,12 +189,8 @@ export default function AboutPage() {
 						</ScrollReveal>
 
 						<ScrollReveal className="neo-panel p-8 text-center">
-							<h2 className="mb-4 text-2xl font-semibold">
-								Let&apos;s work together
-							</h2>
-							<p className="mb-6 text-muted-foreground">
-								Interested in collaborating on a project or have a question?
-							</p>
+							<h2 className="mb-4 text-2xl font-semibold">Say hello</h2>
+							<p className="mb-6 text-muted-foreground">{PROFILE.contact}</p>
 							<Button asChild>
 								<Link href="/contact">Get in touch</Link>
 							</Button>

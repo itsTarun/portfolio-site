@@ -1,11 +1,4 @@
-import {
-	Clock,
-	Database,
-	ExternalLink,
-	Globe,
-	Layout,
-	Lock,
-} from "lucide-react";
+import { Database, ExternalLink, Globe, Layout, Lock } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { NextProjectNav } from "@/components/projects/next-project-nav";
@@ -106,12 +99,7 @@ export default function DomainCollectivePage() {
 								<Badge variant="outline">Registrar Integrations</Badge>
 								<Badge variant="outline">Web Platform</Badge>
 							</div>
-							{projectData.projectDuration && (
-								<div className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
-									<Clock className="h-4 w-4" />
-									<span>Project duration: {projectData.projectDuration}</span>
-								</div>
-							)}
+
 							<div>
 								<Button asChild>
 									<a

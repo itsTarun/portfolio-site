@@ -7,13 +7,13 @@ This project includes a deterministic internal-link smoke checker.
 1. Build the app:
 
 ```bash
-npm run build
+pnpm build
 ```
 
 2. Run link checks:
 
 ```bash
-npm run test:links
+pnpm test:links
 ```
 
 The script starts `next start`, crawls internal links from core routes, and fails on any `>= 400` status.
@@ -25,15 +25,19 @@ The script starts `next start`, crawls internal links from core routes, and fail
 - `/projects/chargespot`
 - `/projects/domain-collective`
 - `/projects/opentribe`
-- `/blog`
+- `/projects/repo-press`
+- `/about`
+- `/contact`
 - `/privacy`
+
+The crawl also reaches `/resume` through links, and checks that `/resume.pdf` loads.
 
 ## Verify failure behavior intentionally
 
 You can force-check an intentionally invalid route:
 
 ```bash
-INTERNAL_LINK_EXTRA_ROUTES=/__intentionally-broken npm run test:links
+INTERNAL_LINK_EXTRA_ROUTES=/__intentionally-broken pnpm test:links
 ```
 
 Expected result: command exits with failure and reports the broken route.

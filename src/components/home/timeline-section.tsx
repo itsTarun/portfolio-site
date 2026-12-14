@@ -1,42 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { experience } from "@/app/resume/resume-data";
 import { ScrollReveal } from "@/components/animation/scroll-reveal";
-
-const experiences = [
-	{
-		title: "Mobile & Full-Stack Engineer",
-		company: "Chargespot",
-		companyUrl: "https://chargespot.app/",
-		period: "Jul 2023 - Present",
-		description:
-			"Architecting the Chargespot EV charging platform in Flutter—shipped live on the App Store and Google Play with real-time telemetry, Live Activities, and CarPlay.",
-		technologies: [
-			"Flutter",
-			"iOS",
-			"Android",
-			"WidgetKit",
-			"CarPlay",
-			"REST APIs",
-		],
-	},
-	{
-		title: "Software Engineer (Flutter)",
-		company: "Droidsize Technologies",
-		companyUrl: "https://www.droidsize.com/",
-		period: "Oct 2022 - Jul 2023",
-		description:
-			"Developed and maintained UI components for backend-driven layouts and built product UI with Firebase-backed workflows.",
-		technologies: ["Flutter", "Firebase", "GitLab", "Jira"],
-	},
-	{
-		title: "iOS Developer",
-		company: "Eyemyeye.com",
-		period: "Aug 2021 - Oct 2022",
-		description:
-			"Built the EyeMyEye app from the ground up, set up VIPER architecture, and shipped App Store updates with a 99% crash-free user base.",
-		technologies: ["iOS", "VIPER", "UIKit", "App Store"],
-	},
-];
 
 interface CompanyNameProps {
 	name: string;
@@ -72,13 +37,13 @@ export function TimelineSection() {
 						Experience
 					</h2>
 					<p className="mt-3 text-muted-foreground max-w-2xl text-lg">
-						A focused timeline of mobile and full-stack products delivered with
-						reliable engineering.
+						Native iOS since 2018, Flutter since 2022, and web and backend work
+						along the way.
 					</p>
 				</ScrollReveal>
 
 				<div className="rounded-2xl border border-border bg-background overflow-hidden">
-					{experiences.map((exp, idx) => (
+					{experience.slice(0, 4).map((exp, idx) => (
 						<ScrollReveal
 							key={`${exp.company}-${exp.period}`}
 							delay={idx * 50}
@@ -91,18 +56,20 @@ export function TimelineSection() {
 									</h3>
 									<CompanyName name={exp.company} url={exp.companyUrl} />
 									<p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-xl">
-										{exp.description}
+										{exp.summary}
 									</p>
-									<div className="mt-4 flex flex-wrap gap-2">
-										{exp.technologies.map((tech) => (
-											<span
-												key={tech}
-												className="px-2.5 py-1 bg-muted rounded-md text-xs font-mono text-muted-foreground"
-											>
-												{tech}
-											</span>
-										))}
-									</div>
+									{exp.technologies.length > 0 ? (
+										<div className="mt-4 flex flex-wrap gap-2">
+											{exp.technologies.map((tech) => (
+												<span
+													key={tech}
+													className="px-2.5 py-1 bg-muted rounded-md text-xs font-mono text-muted-foreground"
+												>
+													{tech}
+												</span>
+											))}
+										</div>
+									) : null}
 								</div>
 								<div className="md:text-right shrink-0">
 									<span className="font-mono text-xs text-muted-foreground">
